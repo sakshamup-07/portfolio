@@ -18,11 +18,10 @@ const Career = () => {
                 <h4>Software Engineer</h4>
                 <h5>Emplay</h5>
               </div>
-              <h3>NOW</h3>
+              <h5 className="career-date">Nov 2026 – Present</h5>
             </div>
             <p>
-              Software Engineer since November 2026, working on backend
-              development with Python, SQL, and database technologies.
+              Working on frontend and backend with stack consisting Django , python , Angular,Langchain.Contributing to BotV3 of Zinger.
             </p>
           </div>
           <div className="career-info-box">
@@ -31,25 +30,22 @@ const Career = () => {
                 <h4>Software Engineering Intern</h4>
                 <h5>Lenskart</h5>
               </div>
-              <h3>6 MOS</h3>
+              <h5 className="career-date">Feb 2026 - Aug 2026</h5>
             </div>
             <p>
-              Software Engineering Intern for approximately 6 months, ending
-              August 2026. Worked with POS-related systems, Remote Edge APIs,
-              Try Before You Buy (TBYB), and Distribution Centre (DC) approval
-              workflows.
+              Built and maintained backend services that power order management, store operations, and system integrations. Worked with Java and Spring to deliver APIs and data flows that support retail and franchise operations.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Open Source Contributor</h4>
-                <h5>WeMakeDevs Summer of Code</h5>
+                <h4>Full-Stack Developer</h4>
+                <h5>Pace Wisdom Solutions</h5>
               </div>
-              <h3>WSOC</h3>
+              <h5 className="career-date">Jun 2025 - Jul 2025</h5>
             </div>
             <p>
-              Contributor at WeMakeDevs Summer of Code (WSOC).
+              Developed scalable MERN stack applications and optimized REST APIs using Node.js and MongoDB. Improved backend performance through efficient database queries and indexing. Automated deployments with GitHub Actions CI/CD and enhanced frontend performance using lazy loading and code splitting while working in an Agile/Scrum environment.
             </p>
           </div>
         </div>
