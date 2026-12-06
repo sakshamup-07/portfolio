@@ -1,5 +1,32 @@
 import * as THREE from "three";
 import { useRef, useMemo, useState, useEffect } from "react";
+import {
+  siAngular,
+  siAxios,
+  siCplusplus,
+  siDjango,
+  siDocker,
+  siExpress,
+  siFramer,
+  siGsap,
+  siGithubactions,
+  siGooglegemini,
+  siHuggingface,
+  siJavascript,
+  siLangchain,
+  siMongodb,
+  siMysql,
+  siNodedotjs,
+  siPython,
+  siReact,
+  siRocksdb,
+  siSpringboot,
+  siStreamlit,
+  siTailwindcss,
+  siThreedotjs,
+  siTypescript,
+  siVite,
+} from "simple-icons";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import { EffectComposer, N8AO } from "@react-three/postprocessing";
@@ -11,21 +38,61 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+type StackLogo = {
+  name: string;
+  icon?: typeof siReact;
+  mark?: string;
+};
+
+const stackLogos: StackLogo[] = [
+  { name: "React", icon: siReact },
+  { name: "TypeScript", icon: siTypescript },
+  { name: "JavaScript", icon: siJavascript },
+  { name: "Vite", icon: siVite },
+  { name: "GSAP", icon: siGsap },
+  { name: "Three.js", icon: siThreedotjs },
+  { name: "Zustand", mark: "Z" },
+  { name: "Axios", icon: siAxios },
+  { name: "Tailwind CSS", icon: siTailwindcss },
+  { name: "Framer Motion", icon: siFramer },
+  { name: "Node.js", icon: siNodedotjs },
+  { name: "Express", icon: siExpress },
+  { name: "MongoDB", icon: siMongodb },
+  { name: "MySQL", icon: siMysql },
+  { name: "Python", icon: siPython },
+  { name: "Django", icon: siDjango },
+  { name: "Angular", icon: siAngular },
+  { name: "LangChain", icon: siLangchain },
+  { name: "Java", mark: "JAVA" },
+  { name: "Spring Boot", icon: siSpringboot },
+  { name: "C++", icon: siCplusplus },
+  { name: "gRPC", mark: "gRPC" },
+  { name: "Protocol Buffers", mark: "PB" },
+  { name: "RocksDB", icon: siRocksdb },
+  { name: "Docker", icon: siDocker },
+  { name: "Streamlit", icon: siStreamlit },
+  { name: "OpenAI CLIP", mark: "CLIP" },
+  { name: "Hugging Face", icon: siHuggingface },
+  { name: "Google Gemini", icon: siGooglegemini },
+  { name: "Pinecone", mark: "PINE" },
+  { name: "Multer", mark: "MU" },
+  { name: "GitHub Actions", icon: siGithubactions },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
+
+const textureLoader = new THREE.TextureLoader();
+const textures = stackLogos.map(({ icon, mark }) => {
+  const svg = icon
+    ? `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24"><path fill="#${icon.hex}" d="${icon.path}"/></svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><text x="128" y="145" text-anchor="middle" dominant-baseline="middle" fill="#e9e2f2" font-family="Arial, sans-serif" font-size="${mark && mark.length > 3 ? 42 : 72}" font-weight="700">${mark}</text></svg>`;
+
+  return textureLoader.load(
+    `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+  );
+});
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-const spheres = [...Array(30)].map(() => ({
+const spheres = stackLogos.map(() => ({
   scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
 }));
 
@@ -33,7 +100,8 @@ type SphereProps = {
   vec?: THREE.Vector3;
   scale: number;
   r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
+  sphereMaterial: THREE.MeshPhysicalMaterial;
+  logoMaterial: THREE.SpriteMaterial;
   isActive: boolean;
 };
 
@@ -41,29 +109,47 @@ function SphereGeo({
   vec = new THREE.Vector3(),
   scale,
   r = THREE.MathUtils.randFloatSpread,
-  material,
+  sphereMaterial,
+  logoMaterial,
   isActive,
 }: SphereProps) {
   const api = useRef<RapierRigidBody | null>(null);
+  const logoRef = useRef<THREE.Sprite>(null);
+  const logoPosition = useRef(new THREE.Vector3());
+  const cameraDirection = useRef(new THREE.Vector3());
 
-  useFrame((_state, delta) => {
-    if (!isActive) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current!.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
+  useFrame(({ camera }, delta) => {
+    const bodyPosition = api.current?.translation();
+    if (bodyPosition && logoRef.current) {
+      logoPosition.current.set(bodyPosition.x, bodyPosition.y, bodyPosition.z);
+      cameraDirection.current
+        .copy(camera.position)
+        .sub(logoPosition.current)
+        .normalize();
+      logoRef.current.position
+        .copy(logoPosition.current)
+        .addScaledVector(cameraDirection.current, scale * 1.04);
+    }
 
-    api.current?.applyImpulse(impulse, true);
+    if (isActive && api.current) {
+      delta = Math.min(0.1, delta);
+      const impulse = vec
+        .copy(api.current.translation())
+        .normalize()
+        .multiply(
+          new THREE.Vector3(
+            -50 * delta * scale,
+            -150 * delta * scale,
+            -50 * delta * scale
+          )
+        );
+
+      api.current.applyImpulse(impulse, true);
+    }
   });
 
   return (
+    <>
     <RigidBody
       linearDamping={0.75}
       angularDamping={0.15}
@@ -83,10 +169,16 @@ function SphereGeo({
         receiveShadow
         scale={scale}
         geometry={sphereGeometry}
-        material={material}
+        material={sphereMaterial}
         rotation={[0.3, 1, 1]}
       />
     </RigidBody>
+    <sprite
+      ref={logoRef}
+      material={logoMaterial}
+      scale={[scale * 1.05, scale * 1.05, 1]}
+    />
+    </>
   );
 }
 
@@ -150,20 +242,28 @@ const TechStack = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
-    );
-  }, []);
+  const sphereMaterial = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: "#282331",
+        metalness: 0.45,
+        roughness: 0.3,
+        clearcoat: 0.8,
+      }),
+    []
+  );
+  const logoMaterials = useMemo(
+    () =>
+      textures.map(
+        (texture) =>
+          new THREE.SpriteMaterial({
+            map: texture,
+            transparent: true,
+            depthWrite: false,
+          })
+      ),
+    []
+  );
 
   return (
     <div className="techstack">
@@ -192,7 +292,8 @@ const TechStack = () => {
             <SphereGeo
               key={i}
               {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
+              sphereMaterial={sphereMaterial}
+              logoMaterial={logoMaterials[i]}
               isActive={isActive}
             />
           ))}
