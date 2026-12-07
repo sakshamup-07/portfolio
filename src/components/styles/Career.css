@@ -80,6 +80,10 @@
 .career-info h5.career-date {
   margin-top: 10px;
   white-space: nowrap;
+  text-align: right;
+}
+.career-date span {
+  display: block;
 }
 .career-timeline {
   position: absolute;
@@ -208,6 +212,7 @@
   }
   .career-info h5.career-date {
     margin-top: 2px;
+    text-align: left;
   }
   .career-info h3 {
     font-size: 33px;

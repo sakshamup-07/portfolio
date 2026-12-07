@@ -27,6 +27,24 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
+                <h4>Open Source Contributor</h4>
+                <h5>Social Winter of Code (SWOC)</h5>
+              </div>
+              <h5 className="career-date">
+                <span>Nov 2026 - Present</span>
+              </h5>
+            </div>
+            <p>
+              Engaging with the open-source development ecosystem through
+              collaborative software engineering, GitHub-based workflows, and
+              community-driven projects. Focused on exploring real-world
+              codebases, understanding software architecture, and contributing
+              to code quality, feature development, and issue resolution.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
                 <h4>Software Engineering Intern</h4>
                 <h5>Lenskart</h5>
               </div>
@@ -34,6 +52,21 @@ const Career = () => {
             </div>
             <p>
               Built and maintained backend services that power order management, store operations, and system integrations. Worked with Java and Spring to deliver APIs and data flows that support retail and franchise operations.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
+                <h4>SuperContributor</h4>
+                <h5>Hacktoberfest · Freelance</h5>
+              </div>
+              <h5 className="career-date">
+                <span>Oct 2025</span>
+              </h5>
+            </div>
+            <p>
+              Contributed to open-source repositories participating in
+              Hacktoberfest, working with Python and C++.
             </p>
           </div>
           <div className="career-info-box">
