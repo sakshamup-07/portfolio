@@ -10,7 +10,7 @@ const Work = () => {
   const projects = [
     {
       name: "IntelliSync",
-      category: "AI-Powered PDF Knowledge Assistant",
+      category: "AI-Powered RAG Document Intelligence",
       details:
         "React, Vite, Zustand, Axios, Tailwind CSS, Framer Motion, Three.js, Node.js, Express.js, MongoDB Atlas, Multer, Pinecone, Google Gemini API, Hugging Face Transformers, all-MiniLM-L6-v2. PDF uploads, semantic embeddings, vector storage, RAG, and context-aware Q&A.",
       image: "/images/intellisync.png",
